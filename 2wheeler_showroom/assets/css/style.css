@@ -1,0 +1,764 @@
+/* ===============================
+   GLOBAL RESET & BASE
+================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background: #f9fafb;
+    color: #111827;
+    line-height: 1.5;
+}
+
+/* ===============================
+   NAVBAR
+================================ */
+.navbar {
+    background: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 50px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand img {
+    height: 36px;
+}
+
+.brand span {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.navbar nav a {
+    margin-left: 26px;
+    text-decoration: none;
+    color: #374151;
+    font-weight: 500;
+    font-size: 15px;
+    position: relative;
+}
+
+.navbar nav a i {
+    margin-right: 6px;
+}
+
+.navbar nav a:hover,
+.navbar nav a.active {
+    color: #2563eb;
+}
+
+.navbar nav a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    background: #2563eb;
+    left: 0;
+    bottom: -6px;
+    transition: 0.3s;
+}
+
+.navbar nav a:hover::after,
+.navbar nav a.active::after {
+    width: 100%;
+}
+
+/* ===============================
+   BUTTONS
+================================ */
+.btn {
+    padding: 12px 26px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.25s;
+}
+
+.primary {
+    background: #2563eb;
+    color: #fff;
+}
+
+.primary:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+.secondary {
+    border: 1px solid #2563eb;
+    color: #2563eb;
+}
+
+.secondary:hover {
+    background: #2563eb;
+    color: #fff;
+}
+
+/* ===============================
+   HERO (HOME)
+================================ */
+.hero {
+    padding: 120px 40px;
+    text-align: center;
+    background: linear-gradient(135deg, #eef2ff, #f8fafc);
+}
+
+.hero h1 {
+    font-size: 42px;
+    font-weight: 700;
+}
+
+.hero h1 span {
+    color: #2563eb;
+}
+
+.hero p {
+    margin-top: 16px;
+    font-size: 17px;
+    color: #6b7280;
+}
+
+.actions {
+    margin-top: 36px;
+}
+
+/* ===============================
+   FEATURE CARDS
+================================ */
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    padding: 80px 40px;
+}
+
+.card {
+    background: white;
+    width: 280px;
+    padding: 32px;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 14px 30px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.card i {
+    font-size: 26px;
+    color: #2563eb;
+    margin-bottom: 14px;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+/* ===============================
+   VEHICLES PAGE
+================================ */
+.vehicles-page {
+    padding: 60px 80px;
+    background: #f5f7fb;
+}
+
+/* ===== VEHICLE GRID : 4x4 LAYOUT ===== */
+.vehicle-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 cards per row */
+    gap: 28px;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .vehicle-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .vehicle-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+.vehicle-card {
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+    transition: 0.3s;
+}
+
+.vehicle-card:hover {
+    transform: translateY(-6px);
+}
+
+/* ===============================
+   FORMS (BOOKING / LOGIN)
+================================ */
+.form-box,
+.auth-box {
+    background: white;
+    padding: 36px;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+}
+
+.form-box {
+    width: 420px;
+    margin: 80px auto;
+}
+
+.auth {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 100px;
+}
+
+/* ===============================
+   ADMIN DASHBOARD (FINAL FIXED)
+================================ */
+.dashboard {
+    max-width: 1400px;
+    margin: auto;
+    padding: 40px 30px;
+    background: #f5f7fb;
+    min-height: 80vh;
+}
+
+.dashboard-header {
+    margin-bottom: 35px;
+}
+
+.dashboard-header h2 {
+    font-size: 30px;
+}
+
+.dashboard-header p {
+    color: #6b7280;
+}
+
+/* KPI CARDS */
+.kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    margin-bottom: 45px;
+}
+
+.dash-card {
+    background: white;
+    padding: 28px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+}
+
+.dash-card i {
+    font-size: 28px;
+    color: #2563eb;
+    margin-bottom: 10px;
+}
+
+.dash-card h3 {
+    font-size: 26px;
+}
+
+.dash-card span {
+    color: #6b7280;
+}
+
+/* CHARTS */
+.chart-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.analytics-card {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+    transition: 0.3s;
+}
+
+.analytics-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 20px 45px rgba(0,0,0,0.12);
+}
+
+/* ===============================
+   FOOTER
+================================ */
+footer {
+    text-align: center;
+    padding: 22px;
+    font-size: 14px;
+    color: #6b7280;
+}
+
+/* ===============================
+   ANIMATIONS
+================================ */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero,
+.card,
+.vehicle-card,
+.dash-card,
+.analytics-card {
+    animation: fadeUp 0.7s ease;
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+@media (max-width: 992px) {
+    .kpi-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .chart-row {
+        grid-template-columns: 1fr;
+    }
+
+    .cards {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+
+/* ===== FULLSCREEN CHART SUPPORT ===== */
+
+.chart-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: none;
+    z-index: 998;
+}
+
+.analytics-card.fullscreen {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 85%;
+    height: 85%;
+    z-index: 999;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 30px 70px rgba(0,0,0,0.35);
+    overflow: auto;
+}
+
+.analytics-card.fullscreen canvas {
+    max-height: 90%;
+}
+
+.analytics-card canvas {
+    width: 100% !important;
+    height: 300px !important;
+}
+
+.analytics-card.fullscreen canvas {
+    height: 70vh !important;
+}
+
+/* ===== ADMIN TABLE ===== */
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 14px 16px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.admin-table th {
+    background: #f1f5f9;
+    font-weight: 600;
+}
+
+.admin-table tr:not(:last-child) {
+    border-bottom: 1px solid #e5e7eb;
+}
+
+/* Status badges */
+.status {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status.active {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status.inactive {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* Action icons */
+.action {
+    margin: 0 6px;
+    font-size: 16px;
+    color: #2563eb;
+}
+
+.action.delete {
+    color: #dc2626;
+}
+
+.action:hover {
+    opacity: 0.7;
+}
+
+
+/* ===============================
+   FIXED BOOKING PAGE LAYOUT
+================================ */
+
+.booking-page {
+    padding: 80px 20px;
+    background: #f5f7fb;
+    min-height: 80vh;
+}
+
+.booking-page h2 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 6px;
+}
+
+.booking-page .subtitle {
+    text-align: center;
+    color: #6b7280;
+    margin-bottom: 40px;
+}
+
+.booking-card {
+    max-width: 900px;
+    margin: auto;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select {
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    font-size: 15px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-actions {
+    text-align: center;
+    margin-top: 30px;
+}
+
+/* ===== ADMIN TABLE ===== */
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 15px;
+}
+
+.admin-table th {
+    background: #f1f5f9;
+    font-weight: 600;
+}
+
+/* Status badges */
+.badge {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.badge.pending {
+    background: #fde68a;
+    color: #92400e;
+}
+
+/* Small buttons */
+.btn-sm {
+    padding: 8px 14px;
+    font-size: 13px;
+    margin: 0 4px;
+}
+
+/* ===== ADMIN PAGE LAYOUT ===== */
+.page {
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.page-header.center {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.page-header h2 {
+    font-size: 32px;
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    color: #6b7280;
+    font-size: 15px;
+}
+
+/* ===== TABLE CARD ===== */
+.table-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 30px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+}
+
+/* ===== DATA TABLE ===== */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table thead {
+    background: #f1f5f9;
+}
+
+.data-table th,
+.data-table td {
+    padding: 14px 16px;
+    text-align: left;
+}
+
+.data-table th {
+    font-weight: 600;
+    color: #111827;
+}
+
+.data-table tr:not(:last-child) {
+    border-bottom: 1px solid #e5e7eb;
+}
+
+/* ===== SMALL BUTTON ===== */
+.btn.small {
+    padding: 8px 14px;
+    font-size: 13px;
+}
+
+
+/* ===============================
+   VEHICLES PAGE HEADER FIX ONLY
+================================ */
+
+.vehicles-page .vehicles-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+@media (max-width: 768px) {
+    .vehicles-page .vehicles-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+}
+
+/* ===============================
+   VEHICLES PAGE FINAL UI
+================================ */
+
+.vehicle-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+}
+
+.vehicle-card {
+    background: #ffffff;
+    padding: 22px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+    transition: 0.3s ease;
+    position: relative;
+}
+
+.vehicle-card img {
+    height: 130px;
+    object-fit: contain;
+    margin-bottom: 12px;
+}
+
+.vehicle-card h3 {
+    font-size: 17px;
+    margin-bottom: 4px;
+}
+
+.vehicle-card p {
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.vehicle-card .price {
+    display: block;
+    margin: 10px 0;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.vehicle-card:hover {
+    transform: translateY(-6px);
+}
+
+/* STOCK BADGES */
+.stock-badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.stock-badge.in {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.stock-badge.out {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* ACTION BUTTONS */
+.card-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 12px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: 0.3s ease;
+}
+
+.vehicle-card:hover .card-actions {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+@media (max-width: 1200px) {
+    .vehicle-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .vehicle-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .vehicle-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Vehicle card hover actions */
+.vehicle-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.card-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 15px;
+
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+}
+
+.vehicle-card:hover .card-actions {
+    opacity: 1;
+    transform: translateY(0);
+}
+
